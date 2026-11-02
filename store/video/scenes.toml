@@ -1,0 +1,81 @@
+# Edit of the 30 s promo. Times in `src` and `montage` are seconds in the
+# gameplay recording (find answer moments with `promo-rs analyze <recording>`).
+# Recording: store/video/raw/rec2.mp4 (3.2.0, 1080x2400).
+
+# First source row of the ad banner; it is painted over.
+ad_top = 2196
+
+[[scene]]
+kind = "hook"
+src = 102.4          # robot portrait, before the answer at 105.1
+dur = 2.5
+caption = [{ from = 0.0, to = 2.5, white = "CAN YOU SPOT", yellow = "THE AI?" }]
+
+[[scene]]
+kind = "quiz"
+src = 17.0           # portrait, answered at 19.1
+dur = 3.2
+ticks = true
+ding = 2.1
+caption = [
+  { from = 0.0, to = 2.1, white = "HUMAN", yellow = "OR AI?" },
+  { from = 2.1, to = 3.2, white = "IT'S", yellow = "AI." },
+]
+
+[[scene]]
+kind = "phone"
+src = 89.5           # yellow car, human-made, answered at 91.4
+dur = 3.0
+ding = 1.9
+caption = [
+  { from = 0.0, to = 1.9, white = "AND", yellow = "THIS ONE?" },
+  { from = 1.9, to = 3.0, white = "100%", yellow = "REAL" },
+]
+
+[[scene]]
+kind = "phone"
+src = 96.9           # colour swirl, AI, answered at 98.8
+dur = 3.0
+ding = 1.9
+caption = [
+  { from = 0.0, to = 1.9, white = "TOO", yellow = "PERFECT?" },
+  { from = 1.9, to = 3.0, white = "AI.", yellow = "AGAIN." },
+]
+
+[[scene]]
+kind = "phone"
+src = 28.9           # human song that starts playing at once, answered at 29.7
+dur = 3.0
+buzz = 0.8
+caption = [
+  { from = 0.0, to = 0.8, white = "EARS", yellow = "TOO?" },
+  { from = 0.8, to = 3.0, white = "REAL", yellow = "ARTIST" },
+]
+
+[[scene]]
+kind = "fail"
+src = 4.9            # pagoda, AI, answered wrong at 6.8
+dur = 3.0
+buzz = 1.9
+caption = [
+  { from = 0.0, to = 1.9, white = "EASY,", yellow = "RIGHT?" },
+  { from = 1.9, to = 3.0, white = "WRONG.", yellow = "IT WAS AI" },
+]
+
+[[scene]]
+kind = "montage"
+dur = 3.6
+montage = [19.4, 26.6, 76.4, 80.2, 91.7, 98.9]
+caption = [{ from = 0.0, to = 3.6, white = "PHOTOS · VIDEOS", yellow = "· MUSIC" }]
+
+[[scene]]
+kind = "tip"
+src = 105.2          # robot portrait, wrong answer: the tip panel
+dur = 3.6
+live = 1.3           # then the last frame is held
+focus_y = 2000
+caption = [{ from = 0.0, to = 3.6, white = "LEARN", yellow = "THE TELLS" }]
+
+[[scene]]
+kind = "end"
+dur = 5.1

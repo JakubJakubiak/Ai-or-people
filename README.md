@@ -82,6 +82,26 @@ Until the products exist the shop shows "—" instead of prices and nothing can 
 - The shop links to the terms of use (Apple's standard EULA) and the privacy policy, and to the store's
   subscription page while Premium is active, as Apple requires for subscriptions.
 
+## Promo video
+
+`store/video/promo-rs` is a small Rust program (tiny-skia, ab_glyph, rayon; ffmpeg does the decoding and
+encoding) that cuts a gameplay recording into the 30 s vertical ad `store/video/promo-30s.mp4`
+(1080 × 1920, 30 fps, H.264 + AAC): hook, 3-2-1 quiz, quick cuts with pop-in captions, shake on a wrong
+answer, tip close-up, closing card. The music and sound effects are synthesised in the program, so there
+is no third-party audio. Rendering takes about a minute.
+
+```bash
+adb shell screenrecord --time-limit 175 /sdcard/rec.mp4 && adb pull /sdcard/rec.mp4 store/video/raw/rec.mp4
+cd store/video/promo-rs
+cargo run --release -- analyze ../raw/rec.mp4   # lists the moments a round is answered
+# edit ../scenes.toml: which recording seconds go into which scene, and the captions
+cargo run --release -- render ../raw/rec.mp4    # writes ../promo-30s.mp4
+```
+
+The recording is a 1080 × 2400 emulator capture (`store/video/raw/` is not in git). The ad banner at the
+bottom of the screen is painted over (`ad_top` in `scenes.toml`). Needs `ffmpeg` and macOS (SF Pro from
+`/System/Library/Fonts`).
+
 ## Store graphics
 
 `store/make_store_graphics.py` builds the store screenshots and the Google Play feature graphic from

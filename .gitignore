@@ -47,3 +47,5 @@ app.*.map.json
 /android/app/release
 
 .codegpt
+store/video/raw/
+store/video/promo-rs/target/
